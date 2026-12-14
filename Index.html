@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Web Institucional - Participación Ciudadana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado principal del portal -->
+    <header class="encabezado">
+        <div class="marca">
+            <svg class="escudo" viewBox="0 0 24 24" aria-label="Escudo Institucional">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-5.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8s0 .002 0 0z"/>
+            </svg>
+            <h1>Portal de Servicios Ciudadanos y Participación</h1>
+        </div>
+
+        <!-- Barra de sesión activa -->
+        <div id="barra_sesion" class="barra_sesion oculto">
+            <span id="nombre_activo">Usuario: <strong>-</strong></span>
+            <span id="rol_activo" class="etiqueta">-</span>
+            <button id="btn_salir" class="btn_salir">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Formulario de inicio de sesión -->
+        <section id="sec_login" class="tarjeta_acceso">
+            <div class="cabecera_acceso">
+                <h2>Inicio de Sesión</h2>
+                <p>Ingrese sus credenciales registradas para acceder al portal.</p>
+            </div>
+
+            <form id="form_login">
+                <div class="campo">
+                    <label for="correo_login">Correo Electrónico</label>
+                    <input type="email" id="correo_login" placeholder="correo@ejemplo.com" required autocomplete="email">
+                </div>
+
+                <div class="campo">
+                    <label for="clave_login">Contraseña</label>
+                    <input type="password" id="clave_login" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn_acceso">INICIAR SESIÓN</button>
+            </form>
+
+            <p class="alternar">¿No tienes cuenta? <a href="#" id="ir_registro">Regístrate aquí como vecino</a></p>
+
+            <div class="credenciales">
+                <p><strong>Credenciales Registradas:</strong></p>
+                <ul>
+                    <li><strong>Admin:</strong> <code>admin@copaci.com</code> / <code>admin123</code></li>
+                    <li><strong>Copaci:</strong> <code>copaci@copaci.com</code> / <code>copaci123</code></li>
+                    <li><strong>Ciudadano:</strong> <code>vecino@copaci.com</code> / <code>123</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Formulario de registro de vecino -->
+        <section id="sec_registro" class="tarjeta_acceso oculto">
+            <div class="cabecera_acceso">
+                <h2>Registro de Vecino</h2>
+                <p>Complete sus datos básicos para dar de alta su cuenta ciudadana.</p>
+            </div>
+
+            <form id="form_registro">
+                <div class="campo">
+                    <label for="nombre_reg">Nombre Completo</label>
+                    <input type="text" id="nombre_reg" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div class="campo">
+                    <label for="dir_reg">Dirección / Calle y Número</label>
+                    <input type="text" id="dir_reg" placeholder="Ej. Calle Principal #123" required>
+                </div>
+                <div class="campo">
+                    <label for="correo_reg">Correo Electrónico</label>
+                    <input type="email" id="correo_reg" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="campo">
+                    <label for="clave_reg">Contraseña</label>
+                    <input type="password" id="clave_reg" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn_acceso">REGISTRARSE</button>
+            </form>
+
+            <p class="alternar">¿Ya tienes cuenta? <a href="#" id="ir_login">Inicia sesión aquí</a></p>
+        </section>
+
+        <!-- Panel principal del usuario -->
+        <section id="sec_panel" class="panel oculto">
+
+            <div class="bienvenida">
+                <h2 id="titulo_panel">Panel de Gestión</h2>
+                <p id="desc_panel">Cargando permisos correspondientes...</p>
+            </div>
+
+            <!-- Avisos visibles para ciudadanos -->
+            <div id="caja_avisos" class="caja_aviso oculto">
+                <h3>📢 Avisos Comunitarios Recientes</h3>
+                <div id="lista_avisos"></div>
+            </div>
+
+            <!-- Grilla de módulos del sistema -->
+            <div class="grilla_modulos" id="grilla_modulos">
+
+                <article class="tarjeta_modulo" data-rol="administrador">
+                    <div class="icono">👤</div>
+                    <h3>Nuevos Registros</h3>
+                    <p>Registrar y dar de alta a nuevos usuarios en la plataforma.</p>
+                    <button class="btn_accion">Gestionar</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador">
+                    <div class="icono">✏️</div>
+                    <h3>Actualizar Registros</h3>
+                    <p>Modificar expedientes, accesos y datos de usuarios.</p>
+                    <button class="btn_accion">Editar</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador">
+                    <div class="icono">🗑️</div>
+                    <h3>Eliminar Registros</h3>
+                    <p>Dar de baja cuentas de usuario u opciones obsoletas.</p>
+                    <button class="btn_accion btn_peligro">Eliminar</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">💬</div>
+                    <h3>Opiniones y Comentarios</h3>
+                    <p>Consulta y atención a las inquietudes del público.</p>
+                    <button class="btn_accion">Ver Opiniones</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">📅</div>
+                    <h3>Solicitud de Eventos</h3>
+                    <p>Revisión y autorización para uso de espacios comunitarios.</p>
+                    <button class="btn_accion">Gestionar Solicitudes</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">📢</div>
+                    <h3>Avisos a la Comunidad</h3>
+                    <p>Publicación y difusión de comunicados oficiales.</p>
+                    <button class="btn_accion">Publicar / Ver Avisos</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">📊</div>
+                    <h3>Informe Trimestral</h3>
+                    <p>Carga y lectura de informes de acciones periódicas.</p>
+                    <button class="btn_accion">Consultar Informes</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">📄</div>
+                    <h3>Trámite de Documentos</h3>
+                    <p>Solicitud y expedición de constancias y documentos oficiales.</p>
+                    <button class="btn_accion" id="btn_tramites">Iniciar Trámite</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">🚨</div>
+                    <h3>Reportes Ciudadanos</h3>
+                    <p>Generación de reportes sobre servicios públicos y solicitudes.</p>
+                    <button class="btn_accion" id="btn_reportes">Crear Reporte</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">👁️</div>
+                    <h3>Visualización de Eventos</h3>
+                    <p>Consulta de la cartelera de actividades comunitarias programadas.</p>
+                    <button class="btn_accion">Ver Cartelera</button>
+                </article>
+
+                <article class="tarjeta_modulo" data-rol="administrador copaci ciudadano">
+                    <div class="icono">🪪</div>
+                    <h3>Membresía y Anuncios</h3>
+                    <p>Estatus de registro ciudadano y publicaciones locales.</p>
+                    <button class="btn_accion">Consultar Estatus</button>
+                </article>
+
+            </div>
+
+            <!-- Sección interna de trámites y reportes -->
+            <div id="sec_servicios" class="servicios oculto">
+                <button id="btn_volver" class="btn_accion btn_volver">← Volver al Panel de Módulos</button>
+
+                <!-- Vista para ciudadanos -->
+                <div id="vista_vecino" class="oculto">
+
+                    <div class="pestanias">
+                        <button class="btn_pestania activo" data-meta="pest_constancia">Solicitar Constancia</button>
+                        <button class="btn_pestania" data-meta="pest_luminaria">Reportar Luminaria</button>
+                        <button class="btn_pestania" data-meta="pest_bache">Reportar Bache</button>
+                        <button class="btn_pestania" data-meta="pest_historial">Mi Historial</button>
+                    </div>
+
+                    <!-- Pestaña de constancia de residencia -->
+                    <div id="pest_constancia" class="contenido_pestania activo">
+                        <h3>Solicitud de Constancia de Residencia</h3>
+                        <form id="form_constancia">
+                            <div class="campo">
+                                <label>Motivo de la solicitud:</label>
+                                <input type="text" id="motivo_const" placeholder="Ej. Trámite laboral, escolar..." required>
+                            </div>
+                            <button type="submit" class="btn_accion">Generar Solicitud y Comprobante Digital</button>
+                        </form>
+
+                        <div id="vista_doc" class="comprobante oculto">
+                            <div class="cabecera_doc">
+                                <h3>H. MESA DIRECTIVA COPACI</h3>
+                                <p>COMPROBANTE OFICIAL DE TRÁMITE COMUNITARIO</p>
+                            </div>
+                            <div class="cuerpo_doc">
+                                <p><strong>Folio Único de Trámite:</strong> <span id="doc_folio"></span></p>
+                                <p><strong>Ciudadano Solicitante:</strong> <span id="doc_vecino"></span></p>
+                                <p><strong>Dirección Registrada:</strong> <span id="doc_dir"></span></p>
+                                <p><strong>Motivo expresado:</strong> <span id="doc_motivo"></span></p>
+                                <p><strong>Fecha de Expedición:</strong> <span id="doc_fecha"></span></p>
+                            </div>
+                            <div class="pie_doc">
+                                <div class="firma">
+                                    <p>___________________________________</p>
+                                    <p><strong>Espacio destinado a Sello y Firma del COPACI</strong></p>
+                                </div>
+                            </div>
+                            <button onclick="window.print()" class="btn_accion btn_imprimir">🖨️ Imprimir / Guardar Documento PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña de reporte de luminaria -->
+                    <div id="pest_luminaria" class="contenido_pestania">
+                        <h3>Reporte de Falla en Luminaria Pública</h3>
+                        <form id="form_luminaria">
+                            <div class="campo">
+                                <label>Ubicación / Calle principal:</label>
+                                <input type="text" id="calle_lum" placeholder="Ej. Av. De las Rosas" required>
+                            </div>
+                            <div class="campo">
+                                <label>Entre qué calles se ubica:</label>
+                                <input type="text" id="entre_lum" placeholder="Ej. Entre Calle Hidalgo y Calle Morelos" required>
+                            </div>
+                            <div class="campo">
+                                <label>Descripción del fallo:</label>
+                                <textarea id="desc_lum" rows="3" placeholder="Ej. La luminaria se apaga a medianoche o parpadea constante..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn_accion">Registrar Reporte de Luminaria</button>
+                        </form>
+                    </div>
+
+                    <!-- Pestaña de reporte de bache -->
+                    <div id="pest_bache" class="contenido_pestania">
+                        <h3>Reporte de Bacheo / Daño Asfáltico</h3>
+                        <form id="form_bache">
+                            <div class="campo">
+                                <label>Ubicación / Dirección exacta:</label>
+                                <input type="text" id="dir_bache" placeholder="Ej. Calle Ciprés frente al #45" required>
+                            </div>
+                            <div class="campo">
+                                <label>Nivel de Gravedad:</label>
+                                <select id="grav_bache" required>
+                                    <option value="Bajo">Bajo (Fisura o bache pequeño)</option>
+                                    <option value="Medio">Medio (Bache profundo de riesgo moderado)</option>
+                                    <option value="Alto">Alto (Hundimiento grave o riesgo de accidente)</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Descripción del problema:</label>
+                                <textarea id="desc_bache" rows="3" placeholder="Detalles del daño en la carpeta asfáltica..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn_accion">Registrar Reporte de Bacheo</button>
+                        </form>
+                    </div>
+
+                    <!-- Pestaña de historial ciudadano -->
+                    <div id="pest_historial" class="contenido_pestania">
+                        <h3>Mi Historial de Solicitudes y Reportes</h3>
+                        <div class="tabla_scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Folio</th>
+                                        <th>Tipo</th>
+                                        <th>Detalles</th>
+                                        <th>Estatus</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpo_historial"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Vista administrativa para admin y copaci -->
+                <div id="vista_admin" class="oculto">
+                    <h3 class="titulo_admin">Panel de Control Administrativo - COPACI</h3>
+
+                    <div class="bloque_admin">
+                        <h4>Publicar Aviso Comunitario</h4>
+                        <form id="form_aviso" class="form_aviso">
+                            <div class="campo">
+                                <input type="text" id="texto_aviso" placeholder="Escriba un anuncio oficial para los vecinos..." required>
+                            </div>
+                            <button type="submit" class="btn_accion btn_corto">Publicar Aviso</button>
+                        </form>
+                    </div>
+
+                    <div class="bloque_admin">
+                        <div class="barra_filtro">
+                            <h4>Gestión y Actualización de Estatus de Trámites</h4>
+                            <div>
+                                <label for="filtro_tipo" class="etiqueta_filtro">Filtrar:</label>
+                                <select id="filtro_tipo" class="selector_filtro">
+                                    <option value="ALL">Todos los registros</option>
+                                    <option value="Constancia de Residencia">Constancias</option>
+                                    <option value="Reporte Luminaria">Luminarias</option>
+                                    <option value="Reporte Bacheo">Bacheo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tabla_scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Folio / ID</th>
+                                        <th>Ciudadano</th>
+                                        <th>Detalles</th>
+                                        <th>Estatus Actual</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpo_admin"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>&copy; Brayan Jonathan Jose Vasquez</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
